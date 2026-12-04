@@ -1,0 +1,58 @@
+{
+  "brand": {
+    "name": "Your Product",
+    "tagline": "",
+    "logo": "brand/logo.svg",
+    "logoWidth": 620,
+    "font": "Inter",
+    "colors": {
+      "bg": "#F6F1E7",
+      "bgEdge": "#ECE5D7",
+      "ink": "#0B1B3B",
+      "accent": "#C9A46E",
+      "screen": "#F3F5F9",
+      "onInk": "#FFFFFF"
+    },
+    "url": "example.com"
+  },
+  "language": "English",
+  "cta": {
+    "DEMO": { "text": "Book a demo", "url": "https://example.com/demo" },
+    "SIGNUP": { "text": "Start for free", "url": "https://example.com/signup" },
+    "LEARN": { "text": "See how it works", "url": "https://example.com" }
+  },
+  "default_cta": "DEMO",
+  "utm": {
+    "utm_medium": "social_organic",
+    "utm_campaign": "video_test"
+  },
+  "channels": ["facebook", "instagram", "linkedin"],
+  "publishing": {
+    "tool": "buffer",
+    "mode": "drafts",
+    "posts_per_day_per_channel": 1,
+    "buffer": {
+      "organizationId": "",
+      "channels": {
+        "facebook": { "id": "", "type": "reel", "format": "9x16" },
+        "instagram": { "id": "", "type": "reel", "format": "9x16" },
+        "linkedin": { "id": "", "format": "4x5" }
+      },
+      "limit": "Buffer Free: max 10 scheduled posts at once across the organization (with 3 channels about 3 days ahead)"
+    }
+  },
+  "hosting": { "service": "cloudinary", "folder": "video-marketing" },
+  "voiceover": {
+    "mode": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Kore",
+    "style": "",
+    "note": "Keep style empty: with a style instruction TTS models tend to add or rephrase sentences. Pick the character with the voice name. 'mode': 'manual' = you record the voice-over yourself."
+  },
+  "goals": {
+    "events": ["sign_up", "generate_lead"],
+    "note": "GA4 event names that count as a lead from the videos. Other conversions on the site are ignored in reports."
+  },
+  "approved_facts": [],
+  "music_default": ""
+}

@@ -1,0 +1,12 @@
+{
+  "name": "video-marketing-manager",
+  "description": "Video marketing manager plugin for Claude Code",
+  "owner": { "name": "patryk-grabowski-m", "url": "https://github.com/patryk-grabowski-m" },
+  "plugins": [
+    {
+      "name": "video-marketing-manager",
+      "source": "./",
+      "description": "Daily organic video marketing loop: experiments, AI voice-over, 9:16 + 4:5 videos from your product screens, Buffer drafts, GA4 reports."
+    }
+  ]
+}

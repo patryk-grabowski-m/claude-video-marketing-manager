@@ -1,0 +1,9 @@
+# keep renders, recordings, browser sessions and keys out of git
+.cache/
+creatives/*/*.mp4
+creatives/*/*.wav
+creatives/*/*.jpg
+creatives/*/stills_*/
+music/*.mp3
+music/*.wav
+music/*.m4a

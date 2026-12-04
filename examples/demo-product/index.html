@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme Booking – demo product (fictional)</title>
+<!-- A fictional product used to try the plugin: tools/capture.py takes screenshots of these elements. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 Inter, system-ui, sans-serif; color: #1d2433; background: #f3f5f9; }
+  .app { display: grid; grid-template-columns: 232px 1fr; min-height: 900px; width: 1440px; }
+  .side { background: #fff; border-right: 1px solid #e6e9f0; padding: 24px 18px; }
+  .logo { font-weight: 700; font-size: 20px; letter-spacing: -.02em; margin-bottom: 28px; }
+  .logo b { color: #4f6bed; }
+  .nav a { display: block; padding: 10px 12px; border-radius: 10px; color: #4a5368; text-decoration: none; margin-bottom: 4px; }
+  .nav a.on { background: #eef1fe; color: #2f47c6; font-weight: 600; }
+  main { padding: 28px 32px; }
+  h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 4px; }
+  .sub { color: #7a8396; margin-bottom: 24px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .card { background: #fff; border: 1px solid #e6e9f0; border-radius: 16px; padding: 18px 20px; }
+  .kpi .n { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+  .kpi .l { color: #7a8396; font-size: 13px; }
+  .kpi .d { color: #1f9d55; font-size: 13px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+  .card h3 { margin: 0 0 12px; font-size: 16px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid #eef0f5; }
+  .row:first-of-type { border-top: 0; }
+  .av { width: 36px; height: 36px; border-radius: 50%; background: #dfe5fd; color: #2f47c6; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .row .t { font-weight: 600; } .row .m { color: #7a8396; font-size: 13px; } .row .r { margin-left: auto; font-weight: 600; color: #4a5368; }
+  .tag { font-size: 12px; padding: 3px 9px; border-radius: 20px; background: #e8f7ee; color: #1f7a45; font-weight: 600; }
+  .cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .slot { text-align: center; padding: 12px 0; border-radius: 10px; background: #f3f5f9; font-weight: 600; }
+  .slot.sel { background: #4f6bed; color: #fff; }
+  .days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; text-align: center; color: #7a8396; font-size: 13px; }
+  .notes { position: absolute; left: 1500px; top: 0; width: 440px; }
+  .note { display: flex; gap: 14px; align-items: flex-start; background: #fff; border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 6px 20px rgba(20,30,60,.08); }
+  .note .ic { width: 40px; height: 40px; border-radius: 12px; background: #eef1fe; display: grid; place-items: center; flex: none; font-size: 18px; }
+  .note .t { font-weight: 700; } .note .m { color: #5b6478; font-size: 14px; } .note .w { margin-left: auto; color: #9aa2b3; font-size: 12px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="app" id="dashboard">
+  <aside class="side">
+    <div class="logo">acme<b>.</b>booking</div>
+    <nav class="nav"><a class="on">Dashboard</a><a>Calendar</a><a>Clients</a><a>Messages</a><a>Invoices</a><a>Settings</a></nav>
+  </aside>
+  <main>
+    <h1>Good morning, Sam</h1>
+    <div class="sub">Tuesday · 6 appointments today</div>
+    <div class="kpis" id="stats">
+      <div class="card kpi"><div class="l">Bookings this week</div><div class="n">48</div><div class="d">+12%</div></div>
+      <div class="card kpi"><div class="l">Booked online</div><div class="n">31</div><div class="d">+8</div></div>
+      <div class="card kpi"><div class="l">No-shows</div><div class="n">1</div><div class="d">−3</div></div>
+      <div class="card kpi"><div class="l">Average rating</div><div class="n">4.9</div><div class="d">212 reviews</div></div>
+    </div>
+    <div class="grid">
+      <div class="card" id="today">
+        <h3>Today</h3>
+        <div class="row"><div class="av">JM</div><div><div class="t">Jamie Moore</div><div class="m">First consultation · online</div></div><div class="r">09:00</div></div>
+        <div class="row"><div class="av">AL</div><div><div class="t">Alex Lane</div><div class="m">Follow-up · office</div></div><div class="r">10:30</div></div>
+        <div class="row"><div class="av">RK</div><div><div class="t">Robin Kim</div><div class="m">Strategy session · online</div></div><div class="r">13:00</div></div>
+        <div class="row"><div class="av">TP</div><div><div class="t">Taylor Park</div><div class="m">First consultation · office</div></div><div class="r">15:30</div></div>
+      </div>
+      <div class="card" id="booking">
+        <h3>Online booking <span class="tag">Live</span></h3>
+        <div class="days"><div>Mon 12</div><div>Tue 13</div><div>Wed 14</div><div>Thu 15</div></div>
+        <div class="cal">
+          <div class="slot">09:00</div><div class="slot">09:30</div><div class="slot">10:00</div><div class="slot">11:00</div>
+          <div class="slot">12:00</div><div class="slot sel">13:30</div><div class="slot">14:00</div><div class="slot">15:00</div>
+          <div class="slot">16:00</div><div class="slot">16:30</div><div class="slot">17:00</div><div class="slot">18:00</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="notes">
+  <div class="note" id="note1"><div class="ic">📅</div><div><div class="t">New booking</div><div class="m">Jamie Moore booked a consultation for Tue 13, 09:00</div></div><div class="w">2 min ago</div></div>
+  <div class="note" id="note2"><div class="ic">⏰</div><div><div class="t">Reminder sent</div><div class="m">Alex Lane gets an SMS reminder 24 h before the visit</div></div><div class="w">08:00</div></div>
+  <div class="note" id="note3"><div class="ic">💬</div><div><div class="t">New message</div><div class="m">Robin Kim: “Can I bring the documents on Thursday?”</div></div><div class="w">07:41</div></div>
+</div>
+</body>
+</html>
