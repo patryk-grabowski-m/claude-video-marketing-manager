@@ -4,6 +4,9 @@
 
 Use the result for spec.music: bpm, and drop = the second (on the video timeline) where the energy jumps,
 so that scene cuts ("g:N" times) land on the music.
+It also lists the real hits (kick and snare onsets) with their position on the grid: many tracks are
+syncopated, so hits often fall between eighth notes (e.g. "g:5.5"). Sync big visual events to these hits,
+not to a straight metronome grid.
 """
 import json, subprocess, sys, pathlib
 import numpy as np
@@ -49,8 +52,24 @@ jump = np.concatenate([[0], sm[4:] - sm[:-4], [0, 0, 0]])[:len(sm)]
 drop = float(beats[int(np.argmax(jump))]) if len(beats) > 8 else float(off)
 phase = max(range(4), key=lambda p: flux[np.clip((beats[p::4] * fps).astype(int), 0, len(flux) - 1)].sum())
 bars = beats[phase::4]
+# real hits: onsets in the kick (30–150 Hz) and snare (1.5–5 kHz) bands, strongest first per 0.12 s
+hop2, N2 = 256, 1024
+win2 = np.hanning(N2)
+fr2 = 1 + (len(x) - N2) // hop2
+S2 = np.abs(np.fft.rfft(np.stack([x[i * hop2:i * hop2 + N2] * win2 for i in range(fr2)]), axis=1))
+f2 = np.fft.rfftfreq(N2, 1 / SR); fps2 = SR / hop2
+hits = []
+for kind, lo_, hi_ in (("kick", 30, 150), ("snare", 1500, 5000)):
+    e = np.log1p(S2[:, (f2 >= lo_) & (f2 < hi_)].sum(1) * 5); dd = np.maximum(0, np.diff(e, prepend=e[0]))
+    dd = dd / (np.percentile(dd, 99) + 1e-9); last = -1
+    for i in range(1, len(dd) - 1):
+        if dd[i] > 0.6 and dd[i] >= dd[i - 1] and dd[i] >= dd[i + 1] and i / fps2 - last > 0.12:
+            last = i / fps2; hits.append({"t": round(last, 3), "kind": kind, "strength": round(float(min(dd[i], 2)), 2)})
+hits.sort(key=lambda h: h["t"])
+
 out = {"file": src.name, "duration": round(dur, 3), "bpm": round(float(bpm), 2), "first_beat": round(float(off), 4), "period": round(float(period), 5),
-       "drop_guess": round(drop, 3), "bars": [round(float(b), 3) for b in bars], "beat_db": [round(float(v), 1) for v in db]}
+       "drop_guess": round(drop, 3), "bars": [round(float(b), 3) for b in bars], "beat_db": [round(float(v), 1) for v in db],
+       "hits": hits, "hits_note": "t = seconds in the track; g = (t - drop) / (30 / bpm) once you know where the drop sits on the video timeline"}
 src.with_suffix(".beats.json").write_text(json.dumps(out), encoding="utf-8")
 
 W, H = 1600, 360   # energy plot with bar lines
@@ -64,3 +83,6 @@ for s in range(0, int(dur) + 1, 5): d.text((sx(s) - 6, H - 30), f"{s}s", fill=(2
 img.save(src.with_suffix(".energy.png"))
 print(f"duration {dur:.2f} s, BPM {bpm:.2f}, first beat {off:.3f} s, drop around {drop:.2f} s")
 print("bars:", " ".join(f"{b:.2f}" for b in bars[:30]))
+eighth = 30 / bpm
+print("kick hits after the drop, as g (eighths from the drop):",
+      " ".join(f"{(h['t'] - drop) / eighth:.1f}" for h in hits if h["kind"] == "kick" and drop <= h["t"] < drop + 20))

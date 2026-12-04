@@ -13,7 +13,10 @@
    Every scene except final can have kicker ("01 — Dashboard"), lines (headline, a word in <u> gets an
    accent underline) and size (font size, default 68).
    Times: seconds, "vo:c" (start of voice-over line c), "vo:c.end", "g:N" (Nth eighth note after
-   music.drop, needs music.bpm), with an offset: "vo:c+0.4", "g:88-0.15".
+   music.drop, needs music.bpm; N may be fractional for syncopated hits, e.g. "g:5.5"; negative = before
+   the drop), with an offset: "vo:c+0.4", "g:88-0.15".
+   Beat sync: hook and cards take "hits" (one time per card), summary takes "hits" (one per card),
+   screen takes "partHits" (one per part) besides steps/marks/clicks with their own "at".
    Frame: the composition is 1080×1350 (4:5). In 9:16 the same band sits 210 px from the top and the
    background fills the whole frame, so one spec renders both formats. */
 (function () {
@@ -30,7 +33,7 @@
 
   function T(x) {
     if (typeof x === 'number') return x;
-    const m = String(x).replace(/\s+/g, '').match(/^(g|vo):([\w-]+?)(\.end)?([+-][\d.]+)?$/);
+    const m = String(x).replace(/\s+/g, '').match(/^(g|vo):(-?\d+\.\d+|[\w-]+?)(\.end)?([+-][\d.]+)?$/);
     if (!m) throw new Error('Bad time expression: ' + x);
     let v;
     if (m[1] === 'g') { if (!M || !M.bpm) throw new Error('"g:" times need music.bpm and music.drop'); v = (M.drop || 0) + +m[2] * 30 / M.bpm; }
@@ -105,7 +108,7 @@
         s.card = [s.x ?? (W / 2 - cw / 2), fr[1], cw, ch];
         s.steps = [{ at: s.at, view: v0 }].concat((s.steps || []).map(q => ({ at: T(q.at), view: q.view })));
         s.steps.forEach(q => { q.view = [q.view[0], q.view[1], q.view[2], q.view[2] * ch / cw]; });   // keep the card's aspect
-        s.parts = (s.parts || []).map((n, k) => ({ p: B(n), t0: s.at + 0.1 + (s.partDelay ?? 0.06) * k }));
+        s.parts = (s.parts || []).map((n, k) => ({ p: B(n), t0: s.partHits ? T(s.partHits[k]) : s.at + 0.1 + (s.partDelay ?? 0.06) * k }));
         const inner = s.parts.length ? s.parts.map(({ p }) => `<img class="pp" src="${uiSrc(p.file)}" style="position:absolute;left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;opacity:0">`).join('')
           : `<img src="${uiSrc(b.file)}" style="position:absolute;left:0;top:0;width:${b.w}px;height:${b.h}px">`;
         s.marks = (s.marks || []).map(m => Object.assign({}, m, { at: T(m.at), rect: typeof m.rect === 'string' ? (({ x, y, w, h }) => [x, y, w, h])(B(m.rect)) : m.rect }));
@@ -179,7 +182,7 @@
         const maxY = Math.max(...colY) - gap, k = Math.min(1, (1250 - top) / (maxY - top));
         s.lay = s.rects ? s.rects.map((r, i) => r.length > 3 ? r : [r[0], r[1], r[2], r[2] * items[i].h / items[i].w])   // own layout: [x, y, w(, h)]
           : lay.map(([x, y, w, h]) => [540 + (x - 540) * k, top + (y - top) * k, w * k, h * k]);
-        s.t0 = items.map((_, i) => s.at - 0.24 + 0.12 * (i % 3));
+        s.t0 = s.hits ? s.hits.map(T) : items.map((_, i) => s.at - 0.24 + 0.12 * (i % 3));
         s.d = s.lay.map(([x]) => x < 540 ? -90 : 90);
         return items.map(it => `<div class="cardv bc" style="opacity:0">${img(B(it.n).file)}</div>`).join('');
       },

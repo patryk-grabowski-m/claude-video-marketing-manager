@@ -26,6 +26,12 @@ Copy `spec.example.js` and change only what follows from the brief:
 - `scenes` (`hook`, `screen`, `cards`, `summary`, `final`) with `at` times. Cut scenes on beats (`g:`) when there is
   music, sync headlines and clicks to the voice (`vo:`). Headlines: 1–2 short lines, one key word in `<u>`.
   Every scene shows a real capture from `ui/boxes.json`.
+- Beat sync (when the user wants animation on the beat): `beats.py` prints the real kick hits as `g` values and
+  writes all kick/snare hits to `<track>.beats.json`. Put cuts, camera `steps`, `clicks`, `marks` and card entrances
+  (`hits` for hook/cards/summary, `partHits` for screen parts) on those hits; `g:` may be fractional ("g:5.5")
+  because hits are often syncopated. To move the music's drop under a key voice-over line, start the track on a
+  bar (`music.offset`) and repeat or cut whole bars with `music.edit: [[from, to], [from, null]]` (seconds after
+  the offset). Between hits keep everything still.
 - `final`: `cta` and `url` from `config.json -> cta` (the short URL), `logo: 'vo:<brand line>'`.
 - `end`: the CTA card stays at least 4 s.
 

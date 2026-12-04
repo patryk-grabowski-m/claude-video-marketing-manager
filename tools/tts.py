@@ -35,6 +35,10 @@ def call(model, body, key, timeout=300):
             if e.code in (429, 503) and attempt < 3:
                 print(f"   Gemini {e.code}, retrying in {30 * (attempt + 1)} s…", file=sys.stderr); time.sleep(30 * (attempt + 1)); continue
             raise RuntimeError(f"Gemini API {e.code}: {msg[:800]}")
+        except (TimeoutError, ConnectionError, urllib.error.URLError) as e:   # slow or dropped connection
+            if attempt < 3:
+                print(f"   Gemini: {e.__class__.__name__}, retrying in 10 s…", file=sys.stderr); time.sleep(10); continue
+            raise RuntimeError(f"Gemini API not reachable: {e}")
 
 
 def synth(lines, model, voice, style, key):
@@ -114,15 +118,20 @@ def verify(wav, lines, key, language, need=0.93):
     """Transcribes the take (Gemini) and compares it with the script."""
     import difflib
     b64 = base64.b64encode(pathlib.Path(wav).read_bytes()).decode()
-    body = {"contents": [{"parts": [{"text": f"Transcribe this {language} audio verbatim. Output only the transcript."},
+    body = {"contents": [{"parts": [{"text": f"Transcribe this {language} audio verbatim, every word to the end. "
+                                             "Write numbers, times and dates as words, exactly as spoken. Output only the transcript."},
                                     {"inline_data": {"mime_type": "audio/wav", "data": b64}}]}]}
-    heard = None
+    want = norm_words(" ".join(lines))
+    best = None   # (ratio, heard): try the next model when a transcript does not match (transcribers sometimes stop early)
     for m in ["gemini-flash-lite-latest", "gemini-flash-latest"]:
-        try: heard = call(m, body, key, 120)["candidates"][0]["content"]["parts"][0]["text"].strip(); break
-        except (RuntimeError, KeyError, urllib.error.URLError): time.sleep(4)
-    if heard is None:
+        try: heard = call(m, body, key, 120)["candidates"][0]["content"]["parts"][0]["text"].strip()
+        except (RuntimeError, KeyError): time.sleep(4); continue
+        ratio = difflib.SequenceMatcher(None, want, norm_words(heard)).ratio()
+        if best is None or ratio > best[0]: best = (ratio, heard)
+        if ratio >= need: break
+    if best is None:
         print("   (could not transcribe – listen to the take yourself)"); return True, 0.0, ""
-    ratio = difflib.SequenceMatcher(None, norm_words(" ".join(lines)), norm_words(heard)).ratio()
+    ratio, heard = best
     return ratio >= need, ratio, heard
 
 

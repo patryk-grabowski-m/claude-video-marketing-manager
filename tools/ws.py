@@ -6,6 +6,10 @@ The .env file is looked up in the workspace's parent folder (your project root),
 """
 import json, os, pathlib, sys
 
+for _s in (sys.stdout, sys.stderr):   # UTF-8 output on Windows consoles (names with accents, ×, –)
+    try: _s.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError: pass
+
 PLUGIN = pathlib.Path(__file__).resolve().parent.parent
 ENGINE = PLUGIN / "engine"
 
