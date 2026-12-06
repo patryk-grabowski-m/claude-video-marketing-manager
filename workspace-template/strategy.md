@@ -39,6 +39,27 @@ The agent never invents numbers ("40% fewer no-shows"). Numbers go into creative
 Texts and links are in `config.json` -> `cta`. The end card shows the CTA text and the short URL; post
 descriptions use the same URL with UTM parameters.
 
+## Video layout
+Every creative has six parts in this order. The shares are approximate, of the whole video.
+
+| part | about | what it holds | voice-over |
+|---|---|---|---|
+| **Problem** | 20% | The hook and a situation the viewer knows, in their own words (hook types above). | 1–2 sentences, the first one right away |
+| **Promise** | 15% | What could be different ("What if this morning looked different?"). | 1 sentence |
+| **Product** | 10% | The product's name and what it is (the dashboard or main screen). | 1 sentence |
+| **Features** | 30% | 2–3 features or steps shown on real product screens. | 2–3 sentences |
+| **Payoff** | 15% | What the viewer gets out of it (time, calm, customers). Numbers only from `approved_facts`. | 1 sentence |
+| **Outro** | 10% | Brand name, logo and the CTA on screen. | 1 sentence |
+
+- For a 25 s video that is roughly: Problem 5 s, Promise 4 s, Product 2.5 s, Features 7.5 s, Payoff 4 s, Outro 2.5 s.
+- The CTA card still stays at least 4 s. In a short video the outro may take more than 10%: take that time from the
+  features, not from the promise or the payoff.
+- Promise and product may share one sentence ("With <product>, clients write right inside their case."), but both
+  must be there.
+- Each storyboard row names its part (column "part"). Before recording the voice-over, check that the parts' times
+  roughly match the shares.
+- A hook test changes only the Problem part; the rest of the video stays the same.
+
 ## Style rules
 - Story first, animation second. Calm, continuous transitions, no sound effects.
 - The voice-over starts within the first second. The CTA card stays on screen for at least 4 s.

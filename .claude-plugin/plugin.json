@@ -1,7 +1,7 @@
 {
   "name": "video-marketing-manager",
   "description": "Daily organic video marketing loop for your product: plans experiments, makes AI voice-over, renders 9:16 and 4:5 videos from real product screens, drafts Facebook/Instagram/LinkedIn posts in Buffer and reports results from GA4.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "patryk-grabowski-m" },
   "license": "MIT",
   "homepage": "https://github.com/patryk-grabowski-m/claude-video-marketing-manager",

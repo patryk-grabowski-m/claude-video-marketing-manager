@@ -18,7 +18,11 @@ The product website is `SITE_URL` in `.env`.
 
 ## Content
 - Only features that are visible in the captures, the designs or on the website. Numbers only from `approved_facts`.
-- Voice-over in `config.json -> language`: 5–9 short sentences, 15–35 s. The first sentence is the hook and starts
+- Layout from `strategy.md -> Video layout`: Problem ~20% → Promise ~15% → Product ~10% → Features ~30% →
+  Payoff ~15% → Outro ~10%. Every part must be in the video; name the part in each storyboard row (column "part")
+  and sum up the parts' times in the brief.
+- Voice-over in `config.json -> language`: 5–9 short sentences, 15–35 s, spread over the parts (Problem 1–2,
+  Promise 1, Product 1, Features 2–3, Payoff 1, Outro 1). The first sentence is the hook and starts
   right away. The last sentence is the brand name (or brand + tagline), with about 1 s of pause before it.
   The CTA is not read out; it is on screen.
 - Music only from tracks with `ads_ok = yes` (or none: a generated pad).

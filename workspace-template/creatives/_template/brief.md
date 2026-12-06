@@ -12,8 +12,10 @@
 (one sentence per line; recorded in one take)
 
 ## Storyboard
-| time | picture | on-screen text | voice-over |
-|---|---|---|---|
+(layout: Problem ~20% → Promise ~15% → Product ~10% → Features ~30% → Payoff ~15% → Outro ~10%, see strategy.md)
+
+| time | part | picture | on-screen text | voice-over |
+|---|---|---|---|---|
 
 ## Post captions
 - **Facebook:**
