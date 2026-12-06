@@ -30,7 +30,8 @@ The product website is `SITE_URL` in `.env`.
   benefits as a short list, link). No invented claims.
 
 ## Save
-Create `marketing/creatives/<YYYY-MM-DD>-<angle>-<word>/` from `marketing/creatives/_template/brief.md`:
+Create `marketing/creatives/<angle>-<word>/` (no date: the creative id gets the **publish** date, never the creation
+date, when it is scheduled; see `publish`) from `marketing/creatives/_template/brief.md`:
 - `brief.md`: the filled template (hypothesis: why this may work, with a reference to results),
 - `voiceover.txt`: only the voice-over, one sentence per line,
 - `posts.md`: captions per channel with links: the CTA URL + `utm_source=<facebook|instagram|linkedin>`,

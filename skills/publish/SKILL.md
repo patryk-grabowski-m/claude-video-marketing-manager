@@ -8,6 +8,11 @@ description: Puts rendered creatives into Buffer as drafts (or scheduled posts w
 Needs the Buffer connector (channels in `config.json -> publishing.buffer`) and `CLOUDINARY_URL` in `.env`.
 `PLUGIN` = two levels above this skill's base directory.
 
+0. **Name by publish date:** when a post gets a day, the creative id becomes `<YYYY-MM-DD>-<angle>-<word>` with the
+   day of its first post (never the day it was made). Rename the folder and every file starting with the old id,
+   replace the id in `posts.md`, `brief.md`, `spec.js` and `experiments.csv` (`id`; `date` = the publish date);
+   no re-render is needed (only names change). Drafts without a day keep the id without a date.
+   If the day changes later, rename again and update `utm_content` in the scheduled posts.
 1. **Host the videos:** `python "<PLUGIN>/tools/upload.py" marketing/creatives/<id>/<id>_9x16.mp4 marketing/creatives/<id>/<id>_4x5.mp4`.
    Links go to `marketing/creatives/<id>/links.json`. Without the key, stop and tell the user.
 2. **One post per channel** from `posts.md`: 9:16 video as a Reel on Facebook and Instagram, 4:5 video on LinkedIn.
@@ -24,4 +29,5 @@ Needs the Buffer connector (channels in `config.json -> publishing.buffer`) and 
 6. Remind the user: the Instagram bio link must point to the CTA URL with `utm_source=instagram`.
 
 Buffer free plan: at most 10 scheduled posts at once across the organization, so with 3 channels about 3 days ahead.
-To change a scheduled post's video or link: delete the posts (only with the user's OK) and create them again.
+To change a scheduled post's video or text (with the user's OK): `edit_post` with the new `text` and/or `assets`
+(keep `thumbnailOffset: 0`, the LinkedIn video title); omit `mode`/`dueAt` so the time stays.

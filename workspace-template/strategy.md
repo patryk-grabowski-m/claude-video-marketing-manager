@@ -79,6 +79,6 @@ Every creative has six parts in this order. The shares are approximate, of the w
   3 s, so the same middle can be rendered with several hooks.
 - **Hooks** are judged by retention: share of viewers past 3 s and average % watched, after at least 500 views.
 - **CTAs and angles** are judged by link clicks per 1,000 views and by goal events in GA4
-  (`utm_content` = creative id). Leads are rare, so judge monthly, not daily.
+  (`utm_content` = creative id, dated with the publish day, never the day the creative was made). Leads are rare, so judge monthly, not daily.
 - **Split:** about 70% of creatives are variants of winners, 30% new ideas.
 - **Instagram:** links in captions are not clickable. Count Instagram through the bio link with `utm_source=instagram`.
