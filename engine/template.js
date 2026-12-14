@@ -197,7 +197,9 @@
   // ------------------------------------------------------------------ final: curtain -> logo -> CTA -> URL
   const LOGO_T = FIN_SC ? Math.max(FIN + 0.1, FIN_SC.logo !== undefined ? T(FIN_SC.logo) : FIN + 0.15) : END;
   const CTA = FIN_SC ? (FIN_SC.cta || '') : '', URL_TXT = FIN_SC ? (FIN_SC.url || BR.url || '') : '';
-  const LOGO_W = BR.logoWidth || 620, LOGO_Y = FIN_SC && FIN_SC.logoY || 560;
+  const LOGO_W = BR.logoWidth || 620, LOGO_Y = FIN_SC && FIN_SC.logoY || (FIN_SC && FIN_SC.cta ? 560 : 630);
+  // without a CTA button the URL sits right under the logo (or the tagline), not where the button would be
+  const URL_DY = FIN_SC && FIN_SC.cta ? 336 : BR.tagline ? 190 : 130;
   const NB = 5, BW = W / NB, CUR_DEL = [0.16, 0.08, 0, 0.08, 0.16];
   const logoHtml = BR.logo
     ? `<img class="lgi" src="${BR.logo}" style="position:absolute;left:${W / 2 - LOGO_W / 2}px;top:0;width:${LOGO_W}px;transform-origin:50% 50%">`
@@ -221,7 +223,7 @@
             <div class="lg" style="position:absolute;left:0;top:${LOGO_Y}px;width:${W}px;height:0">${logoHtml}</div>
             ${BR.tagline ? `<div class="tg" style="position:absolute;left:0;top:${LOGO_Y + 110}px;width:${W}px;text-align:center;font:500 34px ${FONT};color:${C.ink};opacity:0">${BR.tagline}</div>` : ''}
             ${CTA ? `<div class="cta" style="position:absolute;left:540px;top:${LOGO_Y + 230}px;width:0;height:0;opacity:0"><div style="position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;height:96px;padding:0 46px;border-radius:48px;background:${C.ink};color:${C.onInk};font:600 38px ${FONT};letter-spacing:-.01em;white-space:nowrap;box-shadow:0 22px 50px rgba(0,0,0,.18)">${CTA}${KIT.icon('arrow', 36, C.onInk, 2.4)}</div></div>` : ''}
-            ${URL_TXT ? `<div class="url" style="position:absolute;left:540px;top:${LOGO_Y + 336}px;width:0;height:0;opacity:0"><div style="position:absolute;transform:translate(-50%,-50%);font:500 30px ${FONT};letter-spacing:-.01em;color:${C.ink};opacity:.75;white-space:nowrap">${URL_TXT}</div></div>` : ''}
+            ${URL_TXT ? `<div class="url" style="position:absolute;left:540px;top:${LOGO_Y + URL_DY}px;width:0;height:0;opacity:0"><div style="position:absolute;transform:translate(-50%,-50%);font:500 30px ${FONT};letter-spacing:-.01em;color:${C.ink};opacity:.75;white-space:nowrap">${URL_TXT}</div></div>` : ''}
           </div>
         </div>
         ${FIN_SC ? Array.from({ length: NB }, (_, i) => `<div class="cb" style="position:absolute;left:${f1(i * BW - 1)}px;top:0;width:${f1(BW + 2)}px;height:${FH}px;background:${C.ink};z-index:95;display:none"></div>`).join('') : ''}`;
